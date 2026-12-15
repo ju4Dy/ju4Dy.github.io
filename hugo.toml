@@ -22,6 +22,8 @@ summaryLength = 30
   twitter = "https://x.com/jundybaba"
   twitterHandle = "@jundybaba"
   linkedin = "https://www.linkedin.com/in/wajud-abubakar-5258611bb/"
+  pentesterlab = "https://pentesterlab.com/profile/jundy"
+  htbWriteups = "https://github.com/ju4Dy/htb-starting-point-writeups"
   discord = "ju4dy"
   heroKicker = "// whoami"
   heroTitle = "I'm Jundy."
@@ -31,8 +33,8 @@ summaryLength = 30
     value = "400+"
     label = "labs solved"
   [[params.stats]]
-    value = "250+"
-    label = "PentesterLab labs"
+    value = "292"
+    label = "PentesterLab exercises"
   [[params.stats]]
     value = "12"
     label = "HTB writeups published"

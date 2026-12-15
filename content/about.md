@@ -7,8 +7,8 @@ description: "Whoami — Jundy, offensive security practitioner, CTF player and 
 stats:
   - value: "400+"
     label: "labs solved across platforms"
-  - value: "250+"
-    label: "PentesterLab labs"
+  - value: "292"
+    label: "PentesterLab exercises"
   - value: "Top 4%"
     label: "TryHackMe (2023)"
   - value: "Top 30"
@@ -29,7 +29,7 @@ certs:
   - name: "Linux Foundation"
     org: "Introduction to Cybersecurity Essentials"
   - name: "PentesterLab"
-    org: "5 badges — in progress"
+    org: "7 of 32 badges — in progress"
 ---
 
 I'm **Jundy** (also known as **ju4Dy**) — an offensive security practitioner from Lagos, Nigeria, focused on penetration testing, red teaming and the parts of a system that were never meant to be seen. I'm working towards CPTS, CWES and OSCP, and going deep into Active Directory and cloud security.

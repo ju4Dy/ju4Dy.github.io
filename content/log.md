@@ -9,7 +9,7 @@ entries:
     items:
       - role: "learning"
         title: "PentesterLab Pro"
-        note: "250+ labs and 5 badges, and counting."
+        note: "292 exercises and 7 badges, and counting."
       - role: "cert"
         title: "CNSP — Certified Network Security Practitioner"
         note: "Completed with a Merit."
