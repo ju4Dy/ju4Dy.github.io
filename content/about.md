@@ -1,27 +1,50 @@
 ---
 title: "About"
 type: "about"
-kicker: "operator"
-subtitle: "Jundy"
-description: "Whoami — Jundy, offensive security practitioner, CTF player and VAPT analyst in the making."
+kicker: "profile"
+subtitle: "Wajud Abubakar"
+description: "Wajud Abubakar (Jundy) is an Offensive Security Engineer in Lagos, Nigeria, specialising in web, API, network and mobile application penetration testing."
 stats:
+  - value: "3+"
+    label: "years hands-on experience"
   - value: "400+"
     label: "labs solved across platforms"
   - value: "292"
     label: "PentesterLab exercises"
-  - value: "Top 4%"
-    label: "TryHackMe (2023)"
-  - value: "Top 30"
-    label: "AfriHackBox 2024"
+  - value: "12"
+    label: "HTB writeups published"
+experience:
+  - role: "Offensive Security Engineer Lead"
+    company: "Cybervol by Rotvol Solution"
+    period: "Oct 2026 — Present"
+    points:
+      - "Provide VAPT solutions to clients across web and mobile application security."
+      - "Performed mobile application VAPT engagements for banking clients."
+      - "Execute web application VAPT for external clients."
+  - role: "Penetration Tester"
+    company: "PQP"
+    period: "Jan 2025 — Mar 2025"
+    points:
+      - "Built a penetration testing curriculum to prepare students for professional pentest roles and industry certifications."
+      - "Trained learners on web application exploitation, host-based and network-based penetration testing techniques."
+  - role: "IT Support"
+    company: "SB Telecoms"
+    period: "Nov 2023 — Sep 2024"
+    points:
+      - "Provided technical support and troubleshooting to 50+ users."
+      - "Maintained and supported systems for financial organisations, including GTBank."
+      - "Installed and configured software and hardware for new employees, and performed quality assurance on newly acquired devices."
 certs:
+  - name: "CNSP"
+    org: "Certified Network Security Practitioner — Merit"
   - name: "CAP"
     org: "Certified AppSec Practitioner"
   - name: "CRTA"
     org: "Certified Red Team Analyst — CyberWarfare Labs"
   - name: "CRTOM"
     org: "Certified Red Team Operations Management"
-  - name: "CNSP"
-    org: "Certified Network Security Practitioner — Merit"
+  - name: "BBMC"
+    org: "Bug Bounty Masterclass"
   - name: "CPTS"
     org: "Certified Penetration Testing Specialist — in progress"
   - name: "Cisco"
@@ -32,17 +55,22 @@ certs:
     org: "7 of 32 badges — in progress"
 ---
 
-I'm **Jundy** (also known as **ju4Dy**) — an offensive security practitioner from Lagos, Nigeria, focused on penetration testing, red teaming and the parts of a system that were never meant to be seen. I'm working towards CPTS, CWES and OSCP, and going deep into Active Directory and cloud security.
+I'm **Wajud Abubakar**, known online as **Jundy** (ju4Dy) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
 
-I did not start with a laptop. I started in 2019 with a pen and paper, writing HTML tags by hand because it was the only way I could practice. In 2020 I installed Termux on a borrowed phone and passed my first security certification on that screen. In 2023 I finally got my own PC, installed Kali, and went all in.
+I focus on manual penetration testing and the flaw classes automated scanners miss — including SSRF, IDOR, SQL injection, authentication bypass and access-control issues. I write custom Python tooling and proof-of-concept exploits when off-the-shelf tools are not enough, and I turn findings into clear, prioritised reports that engineering teams can act on.
 
-This site is where I keep the receipts: CTF and lab writeups, notes, tools I use, and anything I break. I write down the wrong turns too, because those are the parts that actually teach the next person something.
+I currently work as **Offensive Security Engineer Lead at Cybervol by Rotvol Solution**, delivering web and mobile VAPT for clients, including mobile application security assessments for banks.
 
-## What I'm working towards
+## Core capabilities
 
-- **CPTS** — Certified Penetration Testing Specialist
-- **CWES** — Certified Web Exploitation Specialist
-- **OSCP** — Offensive Security Certified Professional
-- **Pro Labs** — finish Dante, then keep going
-- **Cloud & Active Directory** — the attacks that decide real engagements
-- **Code** — Python first, then PHP and Ruby. I want to read applications at the source, not just at the request.
+- **Penetration testing:** Web, API, network and mobile application VAPT
+- **Manual testing:** SSRF, IDOR, SQL injection, authentication and access-control flaws
+- **Exploitation:** Privilege escalation (Linux/Windows), lateral movement, post-exploitation and custom payloads
+- **Application security:** Static and dynamic analysis with Semgrep, Fortify and SonarQube; Frida for mobile
+- **Frameworks:** MITRE ATT&CK, OWASP Top 10, PCI DSS, Cyber Kill Chain, NIST and SANS 25
+- **Programming:** Python (custom fuzzers and PoC development), PowerShell and Bash
+- **Reporting:** Clear, reproducible findings with impact, evidence and remediation guidance
+
+## Focus
+
+I'm deepening my work in Active Directory, internal networks and cloud security, and working towards CPTS, CWES and OSCP. This site is where I publish writeups, labs and research notes from that practice.

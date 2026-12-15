@@ -7,6 +7,9 @@ entries:
   - year: "2026"
     label: "paying for the rooms I used to get for free"
     items:
+      - role: "work"
+        title: "Offensive Security Engineer Lead — Cybervol by Rotvol Solution"
+        note: "Web and mobile VAPT for clients, including mobile application assessments for banks."
       - role: "learning"
         title: "PentesterLab Pro"
         note: "292 exercises and 7 badges, and counting."
@@ -25,6 +28,9 @@ entries:
   - year: "2025"
     label: "signed up for everything and ran out of fuel"
     items:
+      - role: "work"
+        title: "Penetration Tester — PQP"
+        note: "Built and delivered penetration testing training for students."
       - role: "cert"
         title: "CAP — Certified AppSec Practitioner"
       - role: "cert"

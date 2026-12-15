@@ -6,7 +6,7 @@
     {{ with .Params.subtitle }}
     <div class="operator">
       <span class="operator-name">{{ . }}</span>
-      <span class="operator-role">operative · {{ site.Params.location }}</span>
+      <span class="operator-role">offensive security engineer · {{ site.Params.location }}</span>
     </div>
     {{ end }}
   </div>
@@ -26,6 +26,32 @@
 <div class="prose about-prose">
   {{ .Content }}
 </div>
+
+{{ with .Params.experience }}
+<section class="page-section" id="experience">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>experience</h2>
+  </div>
+  <div class="experience-list">
+    {{ range . }}
+    <article class="experience-item">
+      <div class="experience-head">
+        <div>
+          <h3 class="experience-role">{{ .role }}</h3>
+          <span class="experience-company">{{ .company }}</span>
+        </div>
+        <span class="experience-period">{{ .period }}</span>
+      </div>
+      {{ with .points }}
+      <ul class="experience-points">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 
 {{ with .Params.certs }}
 <section class="page-section" id="certs">

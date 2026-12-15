@@ -12,10 +12,10 @@ summaryLength = 30
   pagerSize = 10
 
 [params]
-  author = "Jundy"
+  author = "Wajud Abubakar"
   handle = "ju4Dy"
-  tagline = "Notes from the long way in."
-  description = "Jundy's notes on offensive security, CTFs, labs and the things I break along the way."
+  tagline = "Offensive Security Engineer · VAPT · Writeups"
+  description = "Wajud Abubakar (Jundy) — Offensive Security Engineer specialising in web, API, network and mobile application penetration testing."
   email = "enitanabubakar78@gmail.com"
   location = "Lagos, Nigeria"
   github = "https://github.com/ju4Dy"
@@ -25,22 +25,22 @@ summaryLength = 30
   pentesterlab = "https://pentesterlab.com/profile/jundy"
   htbWriteups = "https://github.com/ju4Dy/htb-starting-point-writeups"
   discord = "ju4dy"
-  heroKicker = "// whoami"
-  heroTitle = "I'm Jundy."
-  heroText = "Offensive security practitioner in the making. I write down what I learn, what I break, and where I got it wrong — so the next person has a map."
+  heroKicker = "// offensive security · application security"
+  heroTitle = "Wajud Abubakar"
+  heroText = "Offensive Security Engineer with 3+ years of hands-on experience finding and exploiting vulnerabilities in web, API, network and mobile applications. I write about VAPT, CTFs, labs and the things I break along the way."
 
   [[params.stats]]
+    value = "3+"
+    label = "years hands-on experience"
+  [[params.stats]]
     value = "400+"
-    label = "labs solved"
+    label = "labs solved across platforms"
   [[params.stats]]
     value = "292"
     label = "PentesterLab exercises"
   [[params.stats]]
     value = "12"
     label = "HTB writeups published"
-  [[params.stats]]
-    value = "Top 4%"
-    label = "TryHackMe (2023)"
 
 [menu]
   [[menu.main]]
