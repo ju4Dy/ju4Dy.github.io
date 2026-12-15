@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}index{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</header>
+<div class="post-list">
+  {{ range .Pages }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+</div>
+{{ end }}

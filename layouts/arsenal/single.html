@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}toolkit{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</header>
+
+<div class="arsenal-grid">
+  {{ range .Params.categories }}
+  <section class="arsenal-card">
+    <h2 class="arsenal-title">{{ .name }}</h2>
+    <ul class="tool-list">
+      {{ range .tools }}
+      <li class="tool">
+        <span class="tool-name">{{ .name }}</span>
+        {{ with .note }}<span class="tool-note">{{ . }}</span>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

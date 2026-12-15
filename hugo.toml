@@ -1,0 +1,83 @@
+baseURL = "https://ju4dy.github.io/"
+languageCode = "en-us"
+title = "Jundy"
+enableRobotsTXT = true
+timeZone = "Africa/Lagos"
+summaryLength = 30
+
+[taxonomies]
+  tag = "tags"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Jundy"
+  handle = "ju4Dy"
+  tagline = "Notes from the long way in."
+  description = "Jundy's notes on offensive security, CTFs, labs and the things I break along the way."
+  email = "enitanabubakar78@gmail.com"
+  location = "Lagos, Nigeria"
+  github = "https://github.com/ju4Dy"
+  twitter = "https://x.com/jundybaba"
+  twitterHandle = "@jundybaba"
+  linkedin = "https://www.linkedin.com/in/wajud-abubakar-5258611bb/"
+  discord = "ju4dy"
+  heroKicker = "// whoami"
+  heroTitle = "I'm Jundy."
+  heroText = "Offensive security practitioner in the making. I write down what I learn, what I break, and where I got it wrong — so the next person has a map."
+
+  [[params.stats]]
+    value = "400+"
+    label = "labs solved"
+  [[params.stats]]
+    value = "250+"
+    label = "PentesterLab labs"
+  [[params.stats]]
+    value = "12"
+    label = "HTB writeups published"
+  [[params.stats]]
+    value = "Top 4%"
+    label = "TryHackMe (2023)"
+
+[menu]
+  [[menu.main]]
+    identifier = "entries"
+    name = "Entries"
+    pageRef = "/posts"
+    weight = 10
+  [[menu.main]]
+    identifier = "arsenal"
+    name = "Arsenal"
+    pageRef = "/arsenal"
+    weight = 20
+  [[menu.main]]
+    identifier = "log"
+    name = "Log"
+    pageRef = "/log"
+    weight = 30
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 40
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    pageRef = "/about"
+    weight = 50
+  [[menu.main]]
+    identifier = "contact"
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3

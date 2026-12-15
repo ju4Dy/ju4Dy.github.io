@@ -1,0 +1,73 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}operator{{ end }}</p>
+  <div class="page-head-row">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <div class="operator">
+      <span class="operator-name">{{ . }}</span>
+      <span class="operator-role">operative · {{ site.Params.location }}</span>
+    </div>
+    {{ end }}
+  </div>
+</header>
+
+{{ with .Params.stats }}
+<div class="stats-grid stats-grid-page">
+  {{ range . }}
+  <div class="stat">
+    <span class="stat-value">{{ .value }}</span>
+    <span class="stat-label">{{ .label }}</span>
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+<div class="prose about-prose">
+  {{ .Content }}
+</div>
+
+{{ with .Params.certs }}
+<section class="page-section" id="certs">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>certs</h2>
+  </div>
+  <div class="certs-grid">
+    {{ range . }}
+    <div class="cert-card">
+      <span class="cert-name">{{ .name }}</span>
+      <span class="cert-org">{{ .org }}</span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="page-section">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>elsewhere</h2>
+  </div>
+  <div class="social-grid">
+    <a class="social-card" href="{{ site.Params.github }}" target="_blank" rel="me noopener">
+      <span>GitHub</span>
+      <strong>@{{ site.Params.handle }}</strong>
+    </a>
+    <a class="social-card" href="{{ site.Params.twitter }}" target="_blank" rel="me noopener">
+      <span>X / Twitter</span>
+      <strong>{{ site.Params.twitterHandle }}</strong>
+    </a>
+    <a class="social-card" href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener">
+      <span>LinkedIn</span>
+      <strong>Wajud Abubakar</strong>
+    </a>
+    <a class="social-card" href="mailto:{{ site.Params.email }}">
+      <span>Email</span>
+      <strong>{{ site.Params.email }}</strong>
+    </a>
+    <div class="social-card">
+      <span>Discord</span>
+      <strong>@{{ site.Params.discord }}</strong>
+    </div>
+  </div>
+</section>
+{{ end }}

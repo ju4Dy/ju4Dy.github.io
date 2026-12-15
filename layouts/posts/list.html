@@ -1,0 +1,27 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}writeups &amp; notes{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</header>
+
+{{ $paginator := .Paginate .Pages }}
+<div class="list-toolbar">
+  <input id="post-filter" class="filter-input" type="search" placeholder="Filter entries by title, tag or keyword…" aria-label="Filter entries">
+  <span id="post-count" class="post-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}entry{{ else }}entries{{ end }}</span>
+</div>
+<div class="post-list" id="post-list">
+  {{ range $paginator.Pages }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+</div>
+<p id="no-results" class="no-results" hidden>No entries match that filter.</p>
+
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pager" aria-label="Pagination">
+  {{ with $paginator.Prev }}<a href="{{ .URL }}">&larr; Newer</a>{{ end }}
+  <span class="pager-info">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+  {{ with $paginator.Next }}<a href="{{ .URL }}">Older &rarr;</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

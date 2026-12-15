@@ -1,0 +1,59 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">{{ site.Params.heroKicker }}</p>
+  <h1 class="hero-title">{{ site.Params.heroTitle }}</h1>
+  <p class="hero-lead">{{ site.Params.heroText }}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "/posts/" | relURL }}">Read the entries</a>
+    <a class="btn" href="{{ "/about/" | relURL }}">Whoami</a>
+  </div>
+  <div class="stats-grid">
+    {{ range site.Params.stats }}
+    <div class="stat">
+      <span class="stat-value">{{ .value }}</span>
+      <span class="stat-label">{{ .label }}</span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>entries</h2>
+    <a class="section-link" href="{{ "/posts/" | relURL }}">All entries &rarr;</a>
+  </div>
+  <div class="post-list">
+    {{ range first 4 (where site.RegularPages "Section" "posts") }}
+      {{ partial "post-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>explore</h2>
+  </div>
+  <div class="explore-grid">
+    <a class="explore-card" href="{{ "/arsenal/" | relURL }}">
+      <span class="explore-kicker">toolkit</span>
+      <strong>Arsenal</strong>
+      <span>Tools I use in labs, CTFs and the wild.</span>
+    </a>
+    <a class="explore-card" href="{{ "/log/" | relURL }}">
+      <span class="explore-kicker">chronicles</span>
+      <strong>Log</strong>
+      <span>The timeline: certifications, milestones and lessons.</span>
+    </a>
+    <a class="explore-card" href="{{ "/tags/" | relURL }}">
+      <span class="explore-kicker">index</span>
+      <strong>Tags</strong>
+      <span>Browse entries by topic.</span>
+    </a>
+    <a class="explore-card" href="{{ "/contact/" | relURL }}">
+      <span class="explore-kicker">signal</span>
+      <strong>Contact</strong>
+      <span>Email, GitHub, X and LinkedIn.</span>
+    </a>
+  </div>
+</section>
+{{ end }}

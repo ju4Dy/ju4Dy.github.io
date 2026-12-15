@@ -1,0 +1,13 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">tag</p>
+  <h1>#{{ .Title | lower }}</h1>
+  <p class="page-lead">{{ len .Pages }} {{ if eq (len .Pages) 1 }}entry{{ else }}entries{{ end }} tagged &ldquo;{{ .Title | lower }}&rdquo;.</p>
+</header>
+<div class="post-list">
+  {{ range .Pages }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+</div>
+<p class="back-link"><a class="section-link" href="{{ "/tags/" | relURL }}">&larr; All tags</a></p>
+{{ end }}

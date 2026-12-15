@@ -1,0 +1,15 @@
+<article class="post-card">
+  <div class="post-card-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <span aria-hidden="true">·</span>
+    <span>{{ .ReadingTime }} min read</span>
+  </div>
+  <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ with .Params.subtitle }}<p class="post-card-sub">{{ . }}</p>{{ end }}
+  <p class="post-card-summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
+  {{ with .GetTerms "tags" }}
+  <ul class="tag-list">
+    {{ range . }}<li><a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>{{ end }}
+  </ul>
+  {{ end }}
+</article>

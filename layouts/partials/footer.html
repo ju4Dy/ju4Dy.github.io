@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="{{ "/" | relURL }}">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-text">{{ site.Title }}</span>
+      </a>
+      <p class="footer-note">{{ site.Params.tagline }} · {{ site.Params.location }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ site.Params.github }}" rel="me noopener" target="_blank">GitHub</a>
+      <a href="{{ site.Params.twitter }}" rel="me noopener" target="_blank">X</a>
+      <a href="{{ site.Params.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="mailto:{{ site.Params.email }}">Email</a>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {{ now.Year }} {{ site.Params.author }}</span>
+    <span class="mono">built with Hugo · hosted on GitHub Pages</span>
+  </div>
+</footer>

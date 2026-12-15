@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="not-found">
+  <p class="kicker">error 404</p>
+  <h1 class="hero-title">Lost the trail.</h1>
+  <p class="hero-lead">This page does not exist — or it moved. Try the entries, or head back home.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "/" | relURL }}">Home</a>
+    <a class="btn" href="{{ "/posts/" | relURL }}">Read the entries</a>
+  </div>
+</section>
+{{ end }}

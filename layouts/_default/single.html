@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ if eq .Section "posts" }}
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<article class="article">
+  <header class="article-head">
+    <p class="kicker"><a href="{{ "/posts/" | relURL }}">entries</a> / {{ .Date.Format "2006" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="article-sub">{{ . }}</p>{{ end }}
+    <div class="article-meta">
+      <span>{{ site.Params.author }}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} min read</span>
+    </div>
+    {{ with .GetTerms "tags" }}
+    <ul class="tag-list">
+      {{ range . }}<li><a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="post-nav" aria-label="More entries">
+    {{ with .PrevInSection }}
+    <a href="{{ .RelPermalink }}">
+      <span class="nav-label">&larr; Older</span>
+      <span>{{ .Title }}</span>
+    </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}">
+      <span class="nav-label">Newer &rarr;</span>
+      <span>{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+
+  <p class="back-link"><a class="section-link" href="{{ "/posts/" | relURL }}">&larr; All entries</a></p>
+</article>
+{{ else }}
+<article class="page-simple">
+  <header class="page-head">
+    <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}page{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}chronicles{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</header>
+
+<div class="timeline">
+  {{ range .Params.entries }}
+  <section class="timeline-year">
+    <div class="timeline-year-head">
+      <h2>{{ .year }}</h2>
+      {{ with .label }}<span class="timeline-label">{{ . }}</span>{{ end }}
+    </div>
+    <ul class="timeline-items">
+      {{ range .items }}
+      <li class="timeline-item">
+        {{ with .role }}<span class="timeline-role">{{ . }}</span>{{ end }}
+        <span class="timeline-title">{{ .title }}</span>
+        {{ with .note }}<span class="timeline-note">{{ . }}</span>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</div>
+{{ end }}
