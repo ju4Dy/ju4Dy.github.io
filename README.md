@@ -2,7 +2,7 @@
 
 Personal security blog — built with [Hugo](https://gohugo.io/) and deployed to GitHub Pages.
 
-Live site: <https://ju4dy.github.io/>
+Live site: <https://jundy.pw/>
 
 Sections: **Entries** (writeups/notes), **Arsenal** (tools), **Log** (timeline), **Tags**, **About**, **Contact**.
 
@@ -76,7 +76,7 @@ Put images in `static/images/` and reference them with a leading slash:
 ![alt text](/images/my-image.png)
 ```
 
-They will be available at `https://ju4dy.github.io/images/my-image.png`.
+They will be available at `https://jundy.pw/images/my-image.png`.
 
 ### Code blocks
 
@@ -141,7 +141,12 @@ The site deploys to `https://ju4dy.github.io/`, so the GitHub repository must be
 
 3. On GitHub, open the repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. Go to the **Actions** tab. If the first run failed before Pages was enabled, open it and click **Re-run all jobs** (or push again).
-5. Visit <https://ju4dy.github.io/>.
+5. The site is served at the custom domain **https://jundy.pw/**:
+   - At Namecheap: Domain → **Advanced DNS**:
+     - `A` records, host `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+     - `CNAME` record, host `www` → `ju4Dy.github.io`
+     - Remove Namecheap's default parking page / URL redirect records
+   - GitHub repo → **Settings → Pages → Custom domain**: enter `jundy.pw` → Save, wait for the DNS check, then enable **Enforce HTTPS**.
 
 The workflow lives in `.github/workflows/deploy.yml`. You don't need to touch it.
 
