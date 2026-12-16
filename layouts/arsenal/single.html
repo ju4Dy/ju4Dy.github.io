@@ -5,9 +5,9 @@
   {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
 </header>
 
-<div class="arsenal-grid">
+<div class="arsenal-list">
   {{ range .Params.categories }}
-  <section class="arsenal-card">
+  <section class="arsenal-group">
     <h2 class="arsenal-title">{{ .name }}</h2>
     <ul class="tool-list">
       {{ range .tools }}

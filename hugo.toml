@@ -1,6 +1,6 @@
 baseURL = "https://jundy.pw/"
 languageCode = "en-us"
-title = "Jundy"
+title = "Wajud Abubakar"
 enableRobotsTXT = true
 timeZone = "Africa/Lagos"
 summaryLength = 30
@@ -27,7 +27,7 @@ summaryLength = 30
   discord = "ju4dy"
   heroKicker = "// offensive security · application security"
   heroTitle = "Wajud Abubakar"
-  heroText = "Offensive Security Engineer with 3+ years of hands-on experience finding and exploiting vulnerabilities in web, API, network and mobile applications. I write about VAPT, CTFs, labs and the things I break along the way."
+  heroText = "Offensive Security Engineer with 3+ years of hands-on experience finding and exploiting vulnerabilities in web, API, network and mobile applications. I write about VAPT, CTFs, labs and research from the field."
 
   [[params.stats]]
     value = "3+"
@@ -39,7 +39,7 @@ summaryLength = 30
     value = "292"
     label = "PentesterLab exercises"
   [[params.stats]]
-    value = "12"
+    value = "13"
     label = "HTB writeups published"
 
 [menu]

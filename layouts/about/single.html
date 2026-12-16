@@ -1,6 +1,6 @@
 {{ define "main" }}
 <header class="page-head">
-  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}operator{{ end }}</p>
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}profile{{ end }}</p>
   <div class="page-head-row">
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}
@@ -22,6 +22,11 @@
   {{ end }}
 </div>
 {{ end }}
+
+<div class="page-actions">
+  <a class="btn btn-primary" href="{{ "Wajud-Abubakar-CV.pdf" | relURL }}" target="_blank" rel="noopener">Download CV (PDF)</a>
+  <a class="btn" href="{{ "/contact/" | relURL }}">Get in touch</a>
+</div>
 
 <div class="prose about-prose">
   {{ .Content }}
@@ -53,10 +58,26 @@
 </section>
 {{ end }}
 
+{{ with .Params.capabilities }}
+<section class="page-section" id="capabilities">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>core capabilities</h2>
+  </div>
+  <ul class="capabilities-list">
+    {{ range . }}
+    <li>
+      <strong>{{ .title }}</strong>
+      <span>{{ .detail }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
 {{ with .Params.certs }}
 <section class="page-section" id="certs">
   <div class="section-head">
-    <h2 class="section-title"><span class="accent">#</span>certs</h2>
+    <h2 class="section-title"><span class="accent">#</span>certifications</h2>
   </div>
   <div class="certs-grid">
     {{ range . }}

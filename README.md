@@ -96,7 +96,8 @@ whoami
 | --- | --- |
 | All posts | `content/posts/*.md` |
 | Entries page intro | `content/posts/_index.md` |
-| About page (bio, certs, stats) | `content/about.md` |
+| About page (bio, experience, capabilities, certs, stats) | `content/about.md` |
+| CV PDF (About page download button) | `static/Wajud-Abubakar-CV.pdf` |
 | Arsenal page (tools) | `content/arsenal.md` |
 | Log timeline | `content/log.md` |
 | Contact links | `content/contact.md` |

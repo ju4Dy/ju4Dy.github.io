@@ -4,4 +4,4 @@ description: "Writeups, notes and things I broke — CTF machines, labs, CVE not
 kicker: "writeups & notes"
 ---
 
-My Hack The Box Starting Point writeups live on [GitHub](https://github.com/ju4Dy/htb-starting-point-writeups). Longer notes and other writeups live here.
+Writeups from Hack The Box Starting Point, labs, CTF notes and research. The original copies of the HTB Starting Point writeups also live on [GitHub](https://github.com/ju4Dy/htb-starting-point-writeups).

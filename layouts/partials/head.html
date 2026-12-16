@@ -8,23 +8,76 @@
   {{- $title = printf "%s | %s" .Title site.Title }}
   {{- with .Description }}{{ $desc = . }}{{ end }}
 {{- end }}
+{{- $image := printf "%sog.png" site.BaseURL }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wajud Abubakar — Offensive Security Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jundybaba">
+<meta name="twitter:creator" content="@jundybaba">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
-{{- if .IsPage }}
+<meta name="twitter:image" content="{{ $image }}">
+{{- if and .IsPage (eq .Section "posts") }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{- range .Params.tags }}
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
+{{- end }}
+{{- if or .IsHome (eq .Type "about") }}
+{{- $personData := dict
+  "@type" "Person"
+  "name" site.Params.author
+  "alternateName" "Jundy"
+  "url" site.BaseURL
+  "jobTitle" "Offensive Security Engineer"
+  "email" (printf "mailto:%s" site.Params.email)
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Lagos" "addressCountry" "NG")
+  "worksFor" (dict "@type" "Organization" "name" "Cybervol by Rotvol Solution")
+  "sameAs" (slice site.Params.github site.Params.twitter site.Params.linkedin site.Params.pentesterlab site.Params.htbWriteups)
+-}}
+{{- $person := merge $personData (dict "@context" "https://schema.org") -}}
+{{- $website := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" site.Title
+  "url" site.BaseURL
+  "description" site.Params.description
+  "inLanguage" "en"
+  "author" $personData
+-}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "posts") }}
+{{- $author := dict "@type" "Person" "name" site.Params.author "url" site.BaseURL }}
+{{- $post := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "description" (or .Description site.Params.description)
+  "url" .Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "image" $image
+  "inLanguage" "en"
+  "author" $author
+  "publisher" $author
+  "isPartOf" (dict "@type" "WebSite" "name" site.Title "url" site.BaseURL)
+  "keywords" (delimit .Params.tags ", ")
+-}}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
 {{- end }}
 <script>
   (function () {
@@ -36,6 +89,9 @@
   })();
 </script>
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
 {{- $syntaxLight := resources.Get "css/syntax-light.css" | minify | fingerprint }}
 {{- $syntaxDark := resources.Get "css/syntax-dark.css" | minify | fingerprint }}

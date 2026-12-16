@@ -18,7 +18,7 @@ categories:
     tools:
       - name: "Burp Suite Professional"
         note: "Intercepting, replaying and mutating web traffic."
-      - name: "SQLMap"
+      - name: "sqlmap"
         note: "Detection and exploitation of SQL injection."
       - name: "Postman"
         note: "API exploration, request crafting and testing."

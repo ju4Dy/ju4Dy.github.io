@@ -11,7 +11,7 @@ stats:
     label: "labs solved across platforms"
   - value: "292"
     label: "PentesterLab exercises"
-  - value: "12"
+  - value: "13"
     label: "HTB writeups published"
 experience:
   - role: "Offensive Security Engineer Lead"
@@ -34,6 +34,21 @@ experience:
       - "Provided technical support and troubleshooting to 50+ users."
       - "Maintained and supported systems for financial-sector organisations."
       - "Installed and configured software and hardware for new employees, and performed quality assurance on newly acquired devices."
+capabilities:
+  - title: "Penetration testing"
+    detail: "Web, API, network and mobile application VAPT"
+  - title: "Manual testing"
+    detail: "SSRF, IDOR, SQL injection, authentication and access-control flaws"
+  - title: "Exploitation"
+    detail: "Privilege escalation (Linux/Windows), lateral movement, post-exploitation and custom payloads"
+  - title: "Application security"
+    detail: "Static and dynamic analysis with Semgrep, Fortify and SonarQube; Frida for mobile"
+  - title: "Frameworks"
+    detail: "MITRE ATT&CK, OWASP Top 10, PCI DSS, Cyber Kill Chain, NIST and SANS 25"
+  - title: "Programming"
+    detail: "Python (custom fuzzers and PoC development), PowerShell and Bash"
+  - title: "Reporting"
+    detail: "Clear, reproducible findings with impact, evidence and remediation guidance"
 certs:
   - name: "CNSP"
     org: "Certified Network Security Practitioner — Merit"
@@ -61,18 +76,4 @@ I focus on manual penetration testing and the flaw classes automated scanners mi
 
 I write custom Python tooling and proof-of-concept exploits when off-the-shelf tools are not enough, and I turn findings into clear, prioritised reports that engineering teams can act on.
 
-I currently work as **Offensive Security Engineer Lead at Cybervol by Rotvol Solution**, delivering web and mobile VAPT for clients, with a focus on manual testing, vulnerability validation and clear reporting.
-
-## Core capabilities
-
-- **Penetration testing:** Web, API, network and mobile application VAPT
-- **Manual testing:** SSRF, IDOR, SQL injection, authentication and access-control flaws
-- **Exploitation:** Privilege escalation (Linux/Windows), lateral movement, post-exploitation and custom payloads
-- **Application security:** Static and dynamic analysis with Semgrep, Fortify and SonarQube; Frida for mobile
-- **Frameworks:** MITRE ATT&CK, OWASP Top 10, PCI DSS, Cyber Kill Chain, NIST and SANS 25
-- **Programming:** Python (custom fuzzers and PoC development), PowerShell and Bash
-- **Reporting:** Clear, reproducible findings with impact, evidence and remediation guidance
-
-## Focus
-
-I'm deepening my work in Active Directory, internal networks and cloud security, and working towards CPTS, CWES and OSCP. This site is where I publish writeups, labs and research notes from that practice.
+I currently work as **Offensive Security Engineer Lead at Cybervol by Rotvol Solution**, delivering web and mobile vulnerability assessment and penetration testing (VAPT) for clients, with a focus on manual testing, vulnerability validation and clear reporting. I'm also deepening my work in Active Directory, internal networks and cloud security, and working towards CPTS, CWES and OSCP.
