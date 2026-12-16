@@ -9,7 +9,7 @@ entries:
     items:
       - role: "work"
         title: "Offensive Security Engineer Lead — Cybervol by Rotvol Solution"
-        note: "Web and mobile VAPT for clients, including mobile application assessments for banks."
+        note: "Web and mobile VAPT for clients — manual testing, validation and clear reporting."
       - role: "learning"
         title: "PentesterLab Pro"
         note: "292 exercises and 7 badges, and counting."

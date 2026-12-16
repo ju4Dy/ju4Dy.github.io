@@ -19,20 +19,20 @@ experience:
     period: "Oct 2026 — Present"
     points:
       - "Provide VAPT solutions to clients across web and mobile application security."
-      - "Performed mobile application VAPT engagements for banking clients."
-      - "Execute web application VAPT for external clients."
+      - "Deliver mobile application VAPT engagements for clients, including vulnerability validation and reporting."
+      - "Execute web application VAPT for external clients, communicating findings and remediation guidance."
   - role: "Penetration Tester"
     company: "PQP"
     period: "Jan 2025 — Mar 2025"
     points:
       - "Built a penetration testing curriculum to prepare students for professional pentest roles and industry certifications."
-      - "Trained learners on web application exploitation, host-based and network-based penetration testing techniques."
+      - "Delivered practical training on web application exploitation, host-based and network-based penetration testing techniques."
   - role: "IT Support"
     company: "SB Telecoms"
     period: "Nov 2023 — Sep 2024"
     points:
       - "Provided technical support and troubleshooting to 50+ users."
-      - "Maintained and supported systems for financial organisations, including GTBank."
+      - "Maintained and supported systems for financial-sector organisations."
       - "Installed and configured software and hardware for new employees, and performed quality assurance on newly acquired devices."
 certs:
   - name: "CNSP"
@@ -57,9 +57,11 @@ certs:
 
 I'm **Wajud Abubakar**, known online as **Jundy** (ju4Dy) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
 
-I focus on manual penetration testing and the flaw classes automated scanners miss — including SSRF, IDOR, SQL injection, authentication bypass and access-control issues. I write custom Python tooling and proof-of-concept exploits when off-the-shelf tools are not enough, and I turn findings into clear, prioritised reports that engineering teams can act on.
+I focus on manual penetration testing and the flaw classes automated scanners miss — including SSRF, IDOR, SQL injection, authentication bypass and access-control issues. My approach is manual-first: map the attack surface, validate every finding with reproducible proof, assess business impact, and provide remediation guidance developers can implement.
 
-I currently work as **Offensive Security Engineer Lead at Cybervol by Rotvol Solution**, delivering web and mobile VAPT for clients, including mobile application security assessments for banks.
+I write custom Python tooling and proof-of-concept exploits when off-the-shelf tools are not enough, and I turn findings into clear, prioritised reports that engineering teams can act on.
+
+I currently work as **Offensive Security Engineer Lead at Cybervol by Rotvol Solution**, delivering web and mobile VAPT for clients, with a focus on manual testing, vulnerability validation and clear reporting.
 
 ## Core capabilities
 
