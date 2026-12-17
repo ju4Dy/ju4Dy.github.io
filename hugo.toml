@@ -39,7 +39,7 @@ summaryLength = 30
     value = "292"
     label = "PentesterLab exercises"
   [[params.stats]]
-    value = "13"
+    value = "20"
     label = "HTB writeups published"
 
 [menu]
