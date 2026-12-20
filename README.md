@@ -160,6 +160,71 @@ The workflow lives in `.github/workflows/deploy.yml`. You don't need to touch it
 
 ---
 
+## Security
+
+### What is already in place
+
+- **HTTPS only** on GitHub Pages (Let's Encrypt, HSTS, HTTP→HTTPS redirect). TLS 1.0/1.1 disabled.
+- Content is rendered with Goldmark **`unsafe = false`**, so raw HTML in Markdown is escaped.
+- `scripts/check-content.py` blocks dangerous raw HTML (`<script>`, `on*=`, `javascript:`, etc.) outside code blocks. It runs automatically in `.github/workflows/deploy.yml` before every build.
+- `static/.well-known/security.txt` — vulnerability contact info.
+- No third-party runtime scripts or fonts; search index (`/index.json`) contains only public page content.
+- GitHub Actions pinned to commit SHAs, minimal permissions, plus Dependabot for Actions updates (`.github/dependabot.yml`).
+- All external `target="_blank"` links carry `rel="noopener"`.
+
+Run the content check locally before publishing:
+
+```bash
+python3 scripts/check-content.py
+```
+
+### Recommended: Cloudflare in front (free plan)
+
+Cloudflare gives security headers, HSTS with `includeSubDomains`, DNSSEC and optional WAF/bot protection. Steps:
+
+1. Add `jundy.pw` to Cloudflare, keep the existing GitHub Pages DNS records:
+   - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` `www` → `ju4Dy.github.io`
+2. Change nameservers at Namecheap to Cloudflare's.
+3. SSL/TLS mode: **Full (strict)**; proxy ON (orange clouds).
+4. Rules → Transform Rules → Modify Response Header (or Response Header Rules) — add:
+
+```text
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+Cross-Origin-Opener-Policy: same-origin
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+```
+
+   If you enable GoatCounter analytics later, add `https://gc.zgo.at` to `script-src` and `https://*.goatcounter.com` to `connect-src` (or keep analytics off).
+   Test with `Content-Security-Policy-Report-Only` first if you want to watch for violations.
+5. SSL/TLS → Edge Certificates → HSTS: enable, max-age 12 months, include subdomains (only enable preload once you are sure every subdomain is HTTPS).
+6. Enable DNSSEC in Cloudflare DNS settings and add the DS record at Namecheap if prompted.
+
+### DNS / email hardening
+
+- Add a **CAA** record so only GitHub Pages' CA (Let's Encrypt) can issue certificates:
+
+  ```text
+  jundy.pw.  CAA  0 issue "letsencrypt.org"
+  ```
+
+- If `@jundy.pw` email forwarding is **not used**, remove the MX records (`eforward*.registrar-servers.com`) and the SPF TXT record to reduce spoofing surface.
+- If forwarding **is used**, add DMARC and tighten SPF after testing:
+
+  ```text
+  _dmarc.jundy.pw.  TXT  "v=DMARC1; p=quarantine; rua=mailto:enitanabubakar78@gmail.com; fo=1"
+  jundy.pw.         TXT  "v=spf1 include:spf.efwd.registrar-servers.com -all"
+  ```
+
+### GitHub / account hardening
+
+- Enable 2FA on GitHub, secret scanning + push protection, and branch protection on `main`.
+- Replace the account-wide SSH key with a repository **deploy key** scoped to `ju4Dy.github.io` (preferably with a passphrase), or remove it when not needed.
+- Consider replacing the public Gmail address with an alias (e.g. `contact@jundy.pw`) or a contact form.
+
 ## Useful commands
 
 ```bash

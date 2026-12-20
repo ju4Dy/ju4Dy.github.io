@@ -85,7 +85,7 @@ summaryLength = 30
     noClasses = false
     lineNos = false
   [markup.goldmark.renderer]
-    unsafe = true
+    unsafe = false
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
