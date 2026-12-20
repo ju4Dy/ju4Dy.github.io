@@ -2,12 +2,8 @@
 title: "Contact"
 type: "contact"
 kicker: "signal"
-description: "Ways to reach Jundy — email, GitHub, X, LinkedIn, PentesterLab and Discord."
+description: "Ways to reach Jundy — GitHub, X, LinkedIn, PentesterLab and Discord."
 links:
-  - label: "Email"
-    value: "enitanabubakar78@gmail.com"
-    url: "mailto:enitanabubakar78@gmail.com"
-    note: "Best for writeup corrections, collaborations or a hello."
   - label: "GitHub"
     value: "@ju4Dy"
     url: "https://github.com/ju4Dy"
@@ -30,7 +26,7 @@ links:
     note: "Professional profile and experience."
   - label: "Discord"
     value: "@ju4dy"
-    note: "Reach me here if I'm not on email."
+    note: "A quick way to reach me for questions or corrections."
 ---
 
 Open to conversations about security, writeups, CTFs, collaborations or anything I got wrong. If a writeup helped you, or you spot a mistake, send it my way.

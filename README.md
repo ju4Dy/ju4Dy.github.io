@@ -215,7 +215,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 - If forwarding **is used**, add DMARC and tighten SPF after testing:
 
   ```text
-  _dmarc.jundy.pw.  TXT  "v=DMARC1; p=quarantine; rua=mailto:enitanabubakar78@gmail.com; fo=1"
+  _dmarc.jundy.pw.  TXT  "v=DMARC1; p=quarantine; fo=1"
   jundy.pw.         TXT  "v=spf1 include:spf.efwd.registrar-servers.com -all"
   ```
 
@@ -223,8 +223,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 - Enable 2FA on GitHub, secret scanning + push protection, and branch protection on `main`.
 - Replace the account-wide SSH key with a repository **deploy key** scoped to `ju4Dy.github.io` (preferably with a passphrase), or remove it when not needed.
-- Consider replacing the public Gmail address with an alias (e.g. `contact@jundy.pw`) or a contact form.
-
+- 
 ## Useful commands
 
 ```bash

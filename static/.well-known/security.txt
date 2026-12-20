@@ -1,4 +1,4 @@
-Contact: mailto:enitanabubakar78@gmail.com
+Contact: https://github.com/ju4Dy
 Expires: 2027-12-19T00:00:00Z
 Preferred-Languages: en
 Canonical: https://jundy.pw/.well-known/security.txt
