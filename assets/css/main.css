@@ -5,26 +5,26 @@
 
 :root,
 [data-theme="light"] {
-  --bg: #fafaf9;
+  --bg: #fbfbfa;
   --bg-elev: #ffffff;
-  --bg-soft: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #18181b;
-  --text-soft: #3f3f46;
-  --muted: #71717a;
+  --bg-soft: #f3f3f6;
+  --border: #e4e4e9;
+  --border-strong: #d1d1d9;
+  --text: #16171a;
+  --text-soft: #3c3f46;
+  --muted: #686c76;
   --accent: #6d28d9;
   --accent-strong: #5b21b6;
   --on-accent: #ffffff;
-  --accent-soft: rgba(109, 40, 217, 0.09);
-  --accent-border: rgba(109, 40, 217, 0.28);
-  --code-bg: #f4f4f5;
+  --accent-soft: rgba(109, 40, 217, 0.08);
+  --accent-border: rgba(109, 40, 217, 0.26);
+  --code-bg: #f4f4f6;
   --code-inline-bg: rgba(109, 40, 217, 0.08);
   --code-inline-text: #5b21b6;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 14px 34px rgba(0, 0, 0, 0.09);
-  --header-bg: rgba(250, 250, 249, 0.82);
-  --page-glow: rgba(109, 40, 217, 0.06);
+  --header-bg: rgba(251, 251, 250, 0.85);
+  --page-glow: rgba(109, 40, 217, 0.07);
   color-scheme: light;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -34,26 +34,26 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0a0c10;
-  --bg-elev: #10141a;
-  --bg-soft: #141922;
-  --border: #1f2733;
-  --border-strong: #2c3646;
-  --text: #e8ecf1;
-  --text-soft: #c4ccd8;
-  --muted: #8b97a8;
+  --bg: #0b0d12;
+  --bg-elev: #11141c;
+  --bg-soft: #151923;
+  --border: #212936;
+  --border-strong: #2f3a4c;
+  --text: #e9edf3;
+  --text-soft: #c5cdd9;
+  --muted: #919dae;
   --accent: #a78bfa;
   --accent-strong: #c4b5fd;
-  --on-accent: #0a0c10;
-  --accent-soft: rgba(167, 139, 250, 0.12);
-  --accent-border: rgba(167, 139, 250, 0.32);
-  --code-bg: #0d1117;
+  --on-accent: #0b0d12;
+  --accent-soft: rgba(167, 139, 250, 0.13);
+  --accent-border: rgba(167, 139, 250, 0.34);
+  --code-bg: #0c1017;
   --code-inline-bg: rgba(167, 139, 250, 0.14);
   --code-inline-text: #c4b5fd;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.45);
-  --header-bg: rgba(10, 12, 16, 0.82);
-  --page-glow: rgba(167, 139, 250, 0.08);
+  --header-bg: rgba(11, 13, 18, 0.84);
+  --page-glow: rgba(167, 139, 250, 0.09);
   color-scheme: dark;
 }
 
@@ -78,10 +78,11 @@ body {
   flex-direction: column;
   background-color: var(--bg);
   background-image: radial-gradient(
-    900px 420px at 75% -120px,
-    var(--page-glow),
-    transparent 70%
-  );
+      900px 420px at 78% -120px,
+      var(--page-glow),
+      transparent 70%
+    ),
+    radial-gradient(700px 380px at -10% 110%, var(--page-glow), transparent 72%);
   background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--font-sans);
@@ -1337,7 +1338,7 @@ a.social-card:hover strong {
   margin-top: 2.5rem;
   padding: 2rem 0 1.5rem;
   border-top: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--bg-soft);
 }
 
 .footer-inner {

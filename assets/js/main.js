@@ -1,6 +1,17 @@
 (function () {
   var root = document.documentElement;
   var toggle = document.getElementById("theme-toggle");
+  var themeMeta = document.getElementById("theme-color");
+
+  var syncThemeColor = function () {
+    if (!themeMeta) return;
+    themeMeta.setAttribute(
+      "content",
+      root.getAttribute("data-theme") === "dark" ? "#0b0d12" : "#fbfbfa"
+    );
+  };
+
+  syncThemeColor();
 
   if (toggle) {
     var updateToggle = function () {
@@ -18,6 +29,7 @@
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
+      syncThemeColor();
       updateToggle();
     });
   }

@@ -70,7 +70,7 @@ certs:
     org: "7 of 32 badges — in progress"
 ---
 
-I'm **Jundy** (ju4Dy) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
+I'm **Wajud** (**Jundy**) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
 
 I focus on manual penetration testing and the flaw classes automated scanners miss — including SSRF, IDOR, SQL injection, authentication bypass and access-control issues. My approach is manual-first: map the attack surface, validate every finding with reproducible proof, assess business impact, and provide remediation guidance developers can implement.
 

@@ -12,6 +12,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" id="theme-color" content="#fbfbfa">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:type" content="{{ if and .IsPage (not (in (slice "about" "arsenal" "log" "contact") .Type)) }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
@@ -39,7 +40,7 @@
 {{- $personData := dict
   "@type" "Person"
   "name" site.Params.author
-  "alternateName" "ju4Dy"
+  "alternateName" "Wajud"
   "url" site.BaseURL
   "jobTitle" "Offensive Security Engineer"
   "email" (printf "mailto:%s" site.Params.email)
