@@ -25,7 +25,7 @@ links:
     url: "https://x.com/jundybaba"
     note: "Shorter notes and CTF updates."
   - label: "LinkedIn"
-    value: "Wajud Abubakar"
+    value: "Wajud"
     url: "https://www.linkedin.com/in/wajud-abubakar-5258611bb/"
     note: "Professional profile and experience."
   - label: "Discord"

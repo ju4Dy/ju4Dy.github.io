@@ -13,7 +13,7 @@
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (not (in (slice "about" "arsenal" "log" "contact") .Type)) }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -22,14 +22,14 @@
 <meta property="og:image" content="{{ $image }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wajud Abubakar — Offensive Security Engineer">
+<meta property="og:image:alt" content="Jundy — Offensive Security Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jundybaba">
 <meta name="twitter:creator" content="@jundybaba">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $image }}">
-{{- if and .IsPage (eq .Section "posts") }}
+{{- if and .IsPage (not (in (slice "about" "arsenal" "log" "contact") .Type)) }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{- range .Params.tags }}
 <meta property="article:tag" content="{{ . }}">
@@ -39,7 +39,7 @@
 {{- $personData := dict
   "@type" "Person"
   "name" site.Params.author
-  "alternateName" "Jundy"
+  "alternateName" "ju4Dy"
   "url" site.BaseURL
   "jobTitle" "Offensive Security Engineer"
   "email" (printf "mailto:%s" site.Params.email)
@@ -59,7 +59,7 @@
 -}}
 <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
-{{- else if and .IsPage (eq .Section "posts") }}
+{{- else if and .IsPage (not (in (slice "about" "arsenal" "log" "contact") .Type)) }}
 {{- $author := dict "@type" "Person" "name" site.Params.author "url" site.BaseURL }}
 {{- $post := dict
   "@context" "https://schema.org"

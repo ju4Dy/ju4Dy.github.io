@@ -5,19 +5,19 @@
   {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
 </header>
 
-<div class="contact-grid">
+<div class="directory-list">
   {{ range .Params.links }}
   {{ if .url }}
-  <a class="contact-card" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="me noopener"{{ end }}>
-    <span class="contact-label">{{ .label }}</span>
-    <strong class="contact-value">{{ .value }}</strong>
-    {{ with .note }}<span class="contact-note">{{ . }}</span>{{ end }}
+  <a class="directory-row" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="me noopener"{{ end }}>
+    <span class="directory-name">{{ .label }}</span>
+    <span class="directory-meta">{{ .value }}</span>
+    {{ with .note }}<span class="directory-note">{{ . }}</span>{{ end }}
   </a>
   {{ else }}
-  <div class="contact-card">
-    <span class="contact-label">{{ .label }}</span>
-    <strong class="contact-value">{{ .value }}</strong>
-    {{ with .note }}<span class="contact-note">{{ . }}</span>{{ end }}
+  <div class="directory-row">
+    <span class="directory-name">{{ .label }}</span>
+    <span class="directory-meta">{{ .value }}</span>
+    {{ with .note }}<span class="directory-note">{{ . }}</span>{{ end }}
   </div>
   {{ end }}
   {{ end }}

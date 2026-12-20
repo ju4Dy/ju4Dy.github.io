@@ -1,12 +1,19 @@
 {{ define "main" }}
 <header class="page-head">
-  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}index{{ end }}</p>
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}section{{ end }}</p>
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
 </header>
+
+{{ $pages := .Pages }}
+{{ if $pages }}
+<p class="list-count">{{ len $pages }} {{ if eq (len $pages) 1 }}entry{{ else }}entries{{ end }}</p>
 <div class="post-list">
-  {{ range .Pages }}
+  {{ range $pages }}
     {{ partial "post-card.html" . }}
   {{ end }}
 </div>
+{{ else }}
+<p class="empty-note">{{ with .Params.emptyNote }}{{ . }}{{ else }}No entries here yet.{{ end }}</p>
+{{ end }}
 {{ end }}

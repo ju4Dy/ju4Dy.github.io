@@ -1,0 +1,31 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}index{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</header>
+
+{{ range .Params.groups }}
+<section class="directory-group">
+  <div class="section-head">
+    <h2 class="section-title"><span class="accent">#</span>{{ .name | lower }}</h2>
+  </div>
+  <div class="directory-list">
+    {{ range .items }}
+      {{ $sec := site.GetPage (printf "/%s" .section) }}
+      {{ $href := printf "/%s/" .section }}
+      {{ $count := 0 }}
+      {{ with $sec }}
+        {{ $href = .RelPermalink }}
+        {{ $count = len .RegularPages }}
+      {{ end }}
+      <a class="directory-row" href="{{ $href }}">
+        <span class="directory-name">{{ .name }}</span>
+        <span class="directory-meta">{{ if gt $count 0 }}{{ $count }} {{ if eq $count 1 }}entry{{ else }}entries{{ end }}{{ else }}coming soon{{ end }}</span>
+        {{ with .note }}<span class="directory-note">{{ . }}</span>{{ end }}
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

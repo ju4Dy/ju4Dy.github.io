@@ -20,8 +20,8 @@ entries:
         title: "Hack The Box Labs Pro"
         note: "Completed the Starting Point path (Tier 0–2); Dante in progress."
       - role: "publishing"
-        title: "13 Hack The Box Starting Point writeups"
-        note: "Published on this site and on GitHub."
+        title: "Writeups across HTB, TryHackMe, PortSwigger, Wiz, Hacker101 and picoCTF"
+        note: "60 writeups and notes live at jundy.pw, plus the original 13 Hack The Box Starting Point notes on GitHub."
       - role: "blog"
         title: "Launched jundy.pw"
         note: "A place for writeups, labs and notes from practice."
@@ -96,4 +96,4 @@ entries:
         note: "Started learning web fundamentals."
 ---
 
-The roles, certifications, labs and milestones so far — updated as I go. The full personal story is in [The Long Way In](/posts/the-long-way-in/).
+The roles, certifications, labs and milestones so far — updated as I go. The full personal story is in [The Long Way In](/articles/the-long-way-in/).

@@ -1,9 +1,12 @@
 {{ define "main" }}
-{{ if eq .Section "posts" }}
+{{ $isArticle := not (in (slice "about" "arsenal" "log" "contact") .Type) }}
+{{ if $isArticle }}
+{{ $sectionTitle := .CurrentSection.Title }}
+{{ $sectionURL := .CurrentSection.RelPermalink }}
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <article class="article">
   <header class="article-head">
-    <p class="kicker"><a href="{{ "/posts/" | relURL }}">entries</a> / {{ .Date.Format "2006" }}</p>
+    <p class="kicker"><a href="{{ $sectionURL }}">{{ $sectionTitle }}</a> / {{ .Date.Format "2006" }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="article-sub">{{ . }}</p>{{ end }}
     <div class="article-meta">
@@ -14,9 +17,9 @@
       <span>{{ .ReadingTime }} min read</span>
     </div>
     {{ with .GetTerms "tags" }}
-    <ul class="tag-list">
-      {{ range . }}<li><a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>{{ end }}
-    </ul>
+    <div class="article-tags">
+      {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a>{{ end }}
+    </div>
     {{ end }}
   </header>
 
@@ -25,23 +28,23 @@
   </div>
 
   {{ if or .PrevInSection .NextInSection }}
-  <nav class="post-nav" aria-label="More entries">
+  <nav class="post-nav" aria-label="More in this section">
     {{ with .PrevInSection }}
     <a href="{{ .RelPermalink }}">
-      <span class="nav-label">&larr; Older</span>
+      <span class="nav-label">&larr; Newer</span>
       <span>{{ .Title }}</span>
     </a>
     {{ else }}<span></span>{{ end }}
     {{ with .NextInSection }}
     <a class="next" href="{{ .RelPermalink }}">
-      <span class="nav-label">Newer &rarr;</span>
+      <span class="nav-label">Older &rarr;</span>
       <span>{{ .Title }}</span>
     </a>
     {{ end }}
   </nav>
   {{ end }}
 
-  <p class="back-link"><a class="section-link" href="{{ "/posts/" | relURL }}">&larr; All entries</a></p>
+  <p class="back-link"><a class="section-link" href="{{ $sectionURL }}">&larr; All {{ $sectionTitle }}</a></p>
 </article>
 {{ else }}
 <article class="page-simple">

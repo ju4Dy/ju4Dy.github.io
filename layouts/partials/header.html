@@ -1,14 +1,17 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
-      <span class="brand-mark" aria-hidden="true">W</span>
+      <span class="brand-mark" aria-hidden="true">J</span>
       <span class="brand-text">{{ site.Title }}<span class="brand-slash">/</span><span class="brand-sub">notes</span></span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
+      {{- $writeupSections := slice "htb" "tryhackme" "portswigger" "wiz" "hacker101" "picoctf" "proving-grounds" "overthewire" "oreapi" "ctf" }}
       {{- range site.Menus.main }}
         {{- $url := .URL }}
         {{- with .Page }}{{ $url = .RelPermalink }}{{ end }}
         {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+        {{- if and (eq .Identifier "writeups") (in $writeupSections $.Section) }}{{ $active = true }}{{ end }}
+        {{- if and (eq .Identifier "tags") (or (eq $.Kind "taxonomy") (eq $.Kind "term")) }}{{ $active = true }}{{ end }}
         <a href="{{ $url }}" class="nav-link{{ if $active }} is-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end }}
     </nav>

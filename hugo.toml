@@ -1,6 +1,6 @@
 baseURL = "https://jundy.pw/"
 languageCode = "en-us"
-title = "Wajud Abubakar"
+title = "Jundy"
 enableRobotsTXT = true
 timeZone = "Africa/Lagos"
 summaryLength = 30
@@ -9,13 +9,13 @@ summaryLength = 30
   tag = "tags"
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 12
 
 [params]
-  author = "Wajud Abubakar"
+  author = "Jundy"
   handle = "ju4Dy"
   tagline = "Offensive Security Engineer · VAPT · Writeups"
-  description = "Wajud Abubakar (Jundy) — Offensive Security Engineer specialising in web, API, network and mobile application penetration testing."
+  description = "Jundy (ju4Dy) — Offensive Security Engineer specialising in web, API, network and mobile application penetration testing."
   email = "enitanabubakar78@gmail.com"
   location = "Lagos, Nigeria"
   github = "https://github.com/ju4Dy"
@@ -26,7 +26,7 @@ summaryLength = 30
   htbWriteups = "https://github.com/ju4Dy/htb-starting-point-writeups"
   discord = "ju4dy"
   heroKicker = "// offensive security · application security"
-  heroTitle = "Wajud Abubakar"
+  heroTitle = "Jundy"
   heroText = "Offensive Security Engineer with 3+ years of hands-on experience finding and exploiting vulnerabilities in web, API, network and mobile applications. I write about VAPT, CTFs, labs and research from the field."
 
   [[params.stats]]
@@ -39,24 +39,24 @@ summaryLength = 30
     value = "292"
     label = "PentesterLab exercises"
   [[params.stats]]
-    value = "20"
-    label = "HTB writeups published"
+    value = "60"
+    label = "writeups & notes published"
 
 [menu]
   [[menu.main]]
-    identifier = "entries"
-    name = "Entries"
-    pageRef = "/posts"
+    identifier = "writeups"
+    name = "Writeups"
+    pageRef = "/writeups"
     weight = 10
   [[menu.main]]
-    identifier = "arsenal"
-    name = "Arsenal"
-    pageRef = "/arsenal"
+    identifier = "cheatsheets"
+    name = "Cheatsheets"
+    pageRef = "/cheatsheets"
     weight = 20
   [[menu.main]]
-    identifier = "log"
-    name = "Log"
-    pageRef = "/log"
+    identifier = "articles"
+    name = "Articles"
+    pageRef = "/articles"
     weight = 30
   [[menu.main]]
     identifier = "tags"

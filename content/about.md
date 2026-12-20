@@ -2,8 +2,8 @@
 title: "About"
 type: "about"
 kicker: "profile"
-subtitle: "Wajud Abubakar"
-description: "Wajud Abubakar (Jundy) is an Offensive Security Engineer in Lagos, Nigeria, specialising in web, API, network and mobile application penetration testing."
+subtitle: "Jundy"
+description: "Jundy (ju4Dy) is an Offensive Security Engineer in Lagos, Nigeria, specialising in web, API, network and mobile application penetration testing."
 stats:
   - value: "3+"
     label: "years hands-on experience"
@@ -11,8 +11,8 @@ stats:
     label: "labs solved across platforms"
   - value: "292"
     label: "PentesterLab exercises"
-  - value: "13"
-    label: "HTB writeups published"
+  - value: "60"
+    label: "writeups & notes published"
 experience:
   - role: "Offensive Security Engineer Lead"
     company: "Cybervol by Rotvol Solution"
@@ -70,7 +70,7 @@ certs:
     org: "7 of 32 badges — in progress"
 ---
 
-I'm **Wajud Abubakar**, known online as **Jundy** (ju4Dy) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
+I'm **Jundy** (ju4Dy) — an **Offensive Security Engineer** based in Lagos, Nigeria, with over 3 years of hands-on experience identifying and exploiting vulnerabilities across web applications, networks and APIs.
 
 I focus on manual penetration testing and the flaw classes automated scanners miss — including SSRF, IDOR, SQL injection, authentication bypass and access-control issues. My approach is manual-first: map the attack surface, validate every finding with reproducible proof, assess business impact, and provide remediation guidance developers can implement.
 

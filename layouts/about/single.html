@@ -13,18 +13,13 @@
 </header>
 
 {{ with .Params.stats }}
-<div class="stats-grid stats-grid-page">
-  {{ range . }}
-  <div class="stat">
-    <span class="stat-value">{{ .value }}</span>
-    <span class="stat-label">{{ .label }}</span>
-  </div>
-  {{ end }}
-</div>
+<p class="hero-stats">
+  {{ range $s := . }}<span><strong>{{ $s.value }}</strong> {{ $s.label }}</span>{{ end }}
+</p>
 {{ end }}
 
 <div class="page-actions">
-  <a class="btn btn-primary" href="{{ "Wajud-Abubakar-CV.pdf" | relURL }}" target="_blank" rel="noopener">Download CV (PDF)</a>
+  <a class="btn btn-primary" href="{{ "Jundy-CV.pdf" | relURL }}" target="_blank" rel="noopener">Download CV (PDF)</a>
   <a class="btn" href="{{ "/contact/" | relURL }}">Get in touch</a>
 </div>
 
@@ -105,15 +100,15 @@
     </a>
     <a class="social-card" href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener">
       <span>LinkedIn</span>
-      <strong>Wajud Abubakar</strong>
+      <strong>Wajud</strong>
     </a>
     <a class="social-card" href="{{ site.Params.pentesterlab }}" target="_blank" rel="me noopener">
       <span>PentesterLab</span>
       <strong>@jundy</strong>
     </a>
-    <a class="social-card" href="{{ site.Params.htbWriteups }}" target="_blank" rel="me noopener">
-      <span>HTB Writeups</span>
-      <strong>Starting Point</strong>
+    <a class="social-card" href="{{ "/writeups/" | relURL }}">
+      <span>Writeups</span>
+      <strong>By platform</strong>
     </a>
     <a class="social-card" href="mailto:{{ site.Params.email }}">
       <span>Email</span>

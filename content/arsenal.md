@@ -2,7 +2,7 @@
 title: "Arsenal"
 type: "arsenal"
 kicker: "toolkit"
-description: "Tools and frameworks Wajud uses for penetration testing, application security and red team practice."
+description: "Tools and frameworks I use for penetration testing, application security and red team practice."
 categories:
   - name: "Recon & Enumeration"
     tools:
