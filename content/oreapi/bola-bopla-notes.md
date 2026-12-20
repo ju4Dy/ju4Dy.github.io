@@ -1,5 +1,5 @@
 ---
-title: "oreAPI: BOLA and BOPLA Notes"
+title: "BOLA/BOPLA Notes"
 subtitle: "API security · Authorization notes"
 date: 2026-12-17T12:00:00+01:00
 description: "Short notes on the difference between authentication and authorization, and why BOLA and BOPLA are two separate problems in APIs."
