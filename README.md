@@ -44,7 +44,8 @@ Open <http://localhost:1313>. The `-D` flag includes drafts. Stop with `Ctrl+C`.
 | Contact links | `content/contact.md` |
 | Site name, hero, socials, stats, menu | `hugo.toml` |
 | Colors, fonts, spacing | `assets/css/main.css` |
-| Theme toggle, copy buttons | `assets/js/main.js` |
+| Theme toggle, copy buttons, search | `assets/js/main.js` |
+| Cover cards & post OG images generator | `scripts/gen-images.py` |
 
 ---
 
@@ -91,6 +92,39 @@ Put images in `static/images/` and reference them with a leading slash:
 ```
 
 They are served at `https://jundy.pw/images/my-image.png`.
+
+### Covers, thumbnails and social images
+
+Every writeup gets a branded cover thumbnail (shown in lists) and its own 1200x630 Open Graph image for social sharing. After adding a new writeup, run:
+
+```bash
+python3 scripts/gen-images.py
+```
+
+This creates `static/thumbs/<section>/<slug>.png` and `static/og/<section>/<slug>.png`. If you skip it, the post still works — it just falls back to the site default OG image and no thumbnail.
+
+### Search
+
+The header has a built-in client-side search (click the magnifier, or press `/` or `Ctrl/Cmd+K`). It reads `/index.json`, which Hugo regenerates automatically from all content — no service or setup needed.
+
+### Analytics (optional, off by default)
+
+Privacy-friendly analytics uses GoatCounter (no cookies). Create a free account, then set `goatcounterCode` in `hugo.toml`:
+
+```toml
+goatcounterCode = "your-subdomain"
+```
+
+Leave it empty to collect nothing.
+
+### Colours and themes
+
+Design tokens live at the top of `assets/css/main.css`:
+
+- **Light theme:** cream background (`#faf5e9`) with a cool blue accent (`#2563eb`).
+- **Dark theme:** oxdf-style charcoal (`#1d1d1d`), light text and blue links (`#6aa9f5`).
+
+The theme toggle remembers the choice and updates the browser theme colour.
 
 ### Adding a new platform
 

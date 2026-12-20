@@ -1,4 +1,5 @@
 <article class="post-card">
+  <div class="post-card-body">
   <div class="post-card-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
     <span aria-hidden="true">·</span>
@@ -12,4 +13,11 @@
   </div>
   {{ end }}
   <p class="post-card-summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
+  </div>
+  {{ $thumb := printf "thumbs/%s/%s.png" .Section .File.ContentBaseName }}
+  {{ if and .File (fileExists (printf "static/%s" $thumb)) }}
+  <a class="post-card-thumb" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ $thumb | relURL }}" alt="" width="112" height="112" loading="lazy" decoding="async">
+  </a>
+  {{ end }}
 </article>

@@ -2,7 +2,7 @@ baseURL = "https://jundy.pw/"
 languageCode = "en-us"
 title = "Jundy"
 enableRobotsTXT = true
-timeZone = "Africa/Lagos"
+timeZone = "UTC"
 summaryLength = 30
 
 [taxonomies]
@@ -11,13 +11,15 @@ summaryLength = 30
 [pagination]
   pagerSize = 12
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
   author = "Jundy"
   handle = "ju4Dy"
   tagline = "Offensive Security Engineer · VAPT · Writeups"
   description = "Jundy (ju4Dy) — Offensive Security Engineer specialising in web, API, network and mobile application penetration testing."
   email = "enitanabubakar78@gmail.com"
-  location = "Lagos, Nigeria"
   github = "https://github.com/ju4Dy"
   twitter = "https://x.com/jundybaba"
   twitterHandle = "@jundybaba"
@@ -25,6 +27,10 @@ summaryLength = 30
   pentesterlab = "https://pentesterlab.com/profile/jundy"
   htbWriteups = "https://github.com/ju4Dy/htb-starting-point-writeups"
   discord = "ju4dy"
+
+  # Optional privacy-friendly analytics. Create a free GoatCounter account,
+  # then put your subdomain code here (e.g. "jundy").
+  goatcounterCode = ""
   heroKicker = "// offensive security · application security"
   heroTitle = "Jundy"
   heroText = "Offensive Security Engineer with 3+ years of hands-on experience finding and exploiting vulnerabilities in web, API, network and mobile applications. I write about VAPT, CTFs, labs and research from the field."

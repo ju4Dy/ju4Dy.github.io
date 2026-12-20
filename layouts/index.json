@@ -1,0 +1,16 @@
+{{- $sections := slice "htb" "tryhackme" "portswigger" "wiz" "hacker101" "picoctf" "proving-grounds" "overthewire" "oreapi" "ctf" "articles" "cheatsheets" -}}
+{{- $items := slice -}}
+{{- range (where site.RegularPages "Section" "in" $sections).ByDate.Reverse -}}
+  {{- $plain := .Plain | replaceRE "\\s+" " " | truncate 1200 "" -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "section" .CurrentSection.Title
+    "sectionKey" .Section
+    "date" (.Date.Format "Jan 2, 2006")
+    "tags" (.Params.tags | default slice)
+    "description" (.Description | default "")
+    "content" $plain
+  ) -}}
+{{- end -}}
+{{- dict "items" $items | jsonify -}}
